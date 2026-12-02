@@ -162,7 +162,7 @@ await runBars({
     }
 
     // Meanrev: $57 into the deepest >=45bps dip from its 60-bar high, one leg at a time.
-    if (mr.qty === 0n && !mr.pendingBuy && !mr.pendingSell) {
+    if (mr.qty === 0n && !mr.pendingBuy && !mr.pendingSell && bar + MEANREV_HOLD <= EXIT_BAR) {
       let bestSymbol = '';
       let bestDip = 0n;
       for (const symbol of SYMBOLS) {
@@ -183,7 +183,7 @@ await runBars({
     }
 
     // Pacer: $6 SPYX flips every 45 bars from bar 120 until 26 filled trades; may use the reserve.
-    if (bar >= PACER_START && filledTrades < PACER_TARGET_TRADES && pacer.qty === 0n && !pacer.pendingSell) {
+    if (bar >= PACER_START && bar + PACER_FLIP <= EXIT_BAR && filledTrades < PACER_TARGET_TRADES && pacer.qty === 0n && !pacer.pendingSell) {
       buyLeg('pacer', 'SPYX', 6n * dollar, true, 'pcb');
     }
 
